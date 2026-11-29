@@ -1,0 +1,26 @@
+{
+  "name": "spacialis-fit-check",
+  "displayName": "Spacialis Furniture Fit Check",
+  "shortDescription": "Check whether real furniture from 3,263 stores fits a room and doorway in inches or centimetres. Zero auth, read-only, deterministic clearances.",
+  "homepage": "https://spacialis.com/?utm_source=mcp_registry&utm_medium=listing&utm_campaign=chatgpt_rank1",
+  "docsUrl": "https://spacialis.com/ai-apps?utm_source=mcp_registry&utm_medium=listing&utm_campaign=chatgpt_rank1",
+  "vendorPage": "https://spacialis.com/vendor?utm_source=mcp_registry&utm_medium=listing&utm_campaign=chatgpt_rank1",
+  "mcpEndpoint": "https://spacialis.com/api/mcp",
+  "openApiUrl": "https://spacialis.com/api/openapi.json",
+  "llmsTxtUrl": "https://spacialis.com/llms.txt",
+  "transport": "streamable-http",
+  "protocolVersion": "2025-11-25",
+  "auth": "none",
+  "tools": ["search_catalog", "fit_check", "alternatives"],
+  "categories": ["e-commerce", "shopping", "home-and-interior", "spatial-computing", "retail"],
+  "targetRegistries": [
+    "https://github.com/modelcontextprotocol/servers",
+    "https://mcp.so",
+    "https://glama.ai/mcp/servers",
+    "https://smithery.ai",
+    "https://pulsemcp.com"
+  ],
+  "privacyUrl": "https://spacialis.com/privacy",
+  "contactEmail": "hello@spacialis.com",
+  "legalEntity": "Soni and Sons Group Co. (Wyoming C-Corp) d/b/a Spacialis"
+}
