@@ -1,8 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.spacialis/fit-check",
+  "name": "io.github.spacialis/spacialis-fit-check",
   "title": "Spacialis AI Furniture Fit Check",
-  "description": "Read-only AI furniture catalog search and deterministic room & doorway clearance checks in inches or centimetres using real store-listed dimensions. Zero auth.",
+  "description": "AI furniture search and room/doorway clearance checks using real store dimensions. No auth.",
+  "websiteUrl": "https://spacialis.com/ai-apps",
   "repository": {
     "url": "https://github.com/spacialis/spacialis-fit-check",
     "source": "github"
