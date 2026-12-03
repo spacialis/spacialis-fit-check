@@ -1,39 +1,50 @@
-# Spacialis Fit Check MCP Server (`spacialis-fit-check`)
+# Spacialis AI Furniture Fit Check MCP Server (`spacialis-fit-check`)
 
-Check whether real furniture fits a room in inches or centimetres — directly from ChatGPT, Claude, Cursor, or any Model Context Protocol (MCP) client.
+Check whether real, buyable furniture fits a room in inches or centimetres — directly inside **Claude, ChatGPT, Cursor, Windsurf, or any Model Context Protocol (MCP) client**, with zero authentication required.
 
-- **Assistant & Developer Overview (Indexable Landing Page):** [spacialis.com/ai-apps](https://spacialis.com/ai-apps?utm_source=github&utm_medium=mcp_readme&utm_campaign=chatgpt_rank1)
-- **Hosted MCP Endpoint (Streamable HTTP, zero auth):** `https://spacialis.com/api/mcp`
-- **OpenAPI 3.1.0 Spec (ChatGPT Actions / REST):** `https://spacialis.com/api/openapi.json`
-- **Visual 1-Photo Room Preview (Shoppers):** [spacialis.com](https://spacialis.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=chatgpt_rank1) *(first render free — no card or account needed)*
-- **Zero-Script Store Links (Furniture Retailers):** [spacialis.com/vendor](https://spacialis.com/vendor?utm_source=github&utm_medium=mcp_readme&utm_campaign=chatgpt_rank1) *(5 featured pieces at $0, no card, no end date)*
-
----
-
-## Why This Exists
-
-General-purpose language models cannot reliably check physical furniture clearances from studio product photos alone. Spacialis connects assistants directly to store-listed `W × D × H` dimensions across real furniture catalogs (`3,263` stores, `705,000+` SKUs indexed) and runs deterministic 3D footprint and clearance checks without inventing dimensions or hallucinating products.
-
-Every tool is **read-only**, **idempotent**, and **zero-auth (`noauth`)** with a shared **`120` tool calls/min per IP** limit across `/api/mcp` and `/api/actions/*`.
+- **Hosted Remote MCP Server (Streamable HTTP, `noauth`):** `https://spacialis.com/api/mcp`
+- **Layout Placement Profile (`design_room_with_piece`, `noauth`):** `https://spacialis.com/api/mcp?profile=p11`
+- **Live OpenAPI `3.0.3` Spec (ChatGPT Custom GPT Actions / REST):** `https://spacialis.com/api/openapi.json`
+- **Developer & Assistant Guide:** [spacialis.com/ai-apps](https://spacialis.com/ai-apps?utm_source=github&utm_medium=mcp_readme&utm_campaign=aeo_2026_12)
+- **Visual 1-Photo AI Room Preview (Link-to-Render):** [spacialis.com/furnish](https://spacialis.com/furnish?utm_source=github&utm_medium=mcp_readme&utm_campaign=aeo_2026_12) *(paste any furniture link + upload 1 room photo; first room design free, one-time credit packs from `$9`)*
+- **Zero-Script Store Visualizer (Furniture Retailers):** [spacialis.com/vendor](https://spacialis.com/vendor?utm_source=github&utm_medium=mcp_readme&utm_campaign=aeo_2026_12) *(`5` featured pieces at `$0`, no card, no end date; `0 KB` storefront JS; paid plans from `$49/mo`)*
 
 ---
 
-## Available Tools (`OpenAPI v1.2.0` · MCP `2025-11-25`)
+## Why This MCP Server Exists
 
-| Tool | REST Action Endpoint | What It Does |
+General-purpose AI models cannot reliably verify real-world furniture footprints or walkway clearances from studio photos alone. Spacialis connects AI assistants directly to store-listed `W × D × H` dimensions across `697,437` indexed catalog items from `3,262` furniture stores and runs deterministic rectangular room and doorway clearance math — returning real store links and honest verdicts without hallucinating sizes or products.
+
+Every endpoint is **read-only (`readOnlyHint: true`)**, **non-destructive (`destructiveHint: false`)**, **idempotent (`idempotentHint: true`)**, and **zero-auth (`noauth`)**, with a shared **`120` tool calls/min per IP** limit across `/api/mcp` and `/api/actions/*`.
+
+---
+
+## Available Tools (MCP `2025-11-25` · OpenAPI `3.0.3` v1.2.0)
+
+### Default Endpoint (`https://spacialis.com/api/mcp`)
+
+| MCP Tool | REST Action Endpoint | What It Does |
 |---|---|---|
-| `search_catalog` | `POST /api/actions/search_catalog` | Search catalog furniture by category, keyword/style, store, max width/depth/height (in inches), and optional max price (USD, when listed price is current). Returns up to 10 store-attributed links. |
-| `fit_check` | `POST /api/actions/fit_check` | Check a held catalog SKU or product URL against a rectangular room (`in` or `cm`), optional doorway width, and up to 30 existing room pieces (`x/y` centers). Returns `fits`, `tight`, `blocked`, `won't fit`, or `unmeasured` plus clearances in inches. |
-| `alternatives` | `POST /api/actions/alternatives` | Return two distinct, measured, in-catalog alternatives of the same kind (within 30% of original price when priced, or closest fitting sizes when unpriced) that pass the same room check. Never fabricates substitutes. |
+| `search_catalog` | `POST /api/actions/search_catalog` | Search available real furniture by category, keywords or style, store, max width/depth/height (in inches), and optional max price (USD). Returns up to 10 store-attributed product links. |
+| `fit_check` | `POST /api/actions/fit_check` | Check a held catalog SKU or product URL against a rectangular room (`in` or `cm`), optional doorway width, and optional existing pieces (`otherPieces`, up to 30). Returns `fits`, `tight`, `blocked`, `won't fit`, or `unmeasured` plus clearances in inches. |
+| `alternatives` | `POST /api/actions/alternatives` | Return two distinct, available, measured catalog SKUs of the same kind within 30% of the original price (or closest fitting sizes when unpriced) that pass the same room check. |
+
+### Layout Placement Profile (`https://spacialis.com/api/mcp?profile=p11`)
+
+Exposes `search_furniture`, `check_furniture_fit`, and `design_room_with_piece` for structured coordinate placement from the left-back room corner and category walkway clearances.
 
 ---
 
 ## Quickstart
 
-### 1. Connect via MCP (`Claude Desktop`, `Cursor`, `Windsurf`, MCP Clients)
+### 1. Claude (Custom Remote Connector — Zero Auth Today)
+In Claude (`Settings -> Connectors -> Add custom connector`), paste:
+```text
+https://spacialis.com/api/mcp
+```
+Authentication: **None**. (For placement coordinates, use `https://spacialis.com/api/mcp?profile=p11`.)
 
-Add the remote Streamable HTTP endpoint to your MCP client configuration:
-
+### 2. Cursor, Windsurf & Remote-Capable MCP Clients
 ```json
 {
   "mcpServers": {
@@ -45,17 +56,27 @@ Add the remote Streamable HTTP endpoint to your MCP client configuration:
 }
 ```
 
-### 2. Connect via ChatGPT Actions (OpenAPI 3.1.0)
+### 3. Stdio-Only MCP Clients (Thin Local Bridge)
+For clients that require local stdio transport, use the lightweight zero-dependency proxy package (`@spacialis/mcp-server` once published, or run `bin/spacialis-mcp.mjs` locally):
+```json
+{
+  "mcpServers": {
+    "spacialis-fit-check": {
+      "command": "npx",
+      "args": ["-y", "@spacialis/mcp-server"]
+    }
+  }
+}
+```
 
+### 4. ChatGPT Custom GPT Actions (OpenAPI `3.0.3`)
 In ChatGPT (`Explore GPTs -> Create -> Actions -> Import from URL`), import:
-
 ```text
 https://spacialis.com/api/openapi.json
 ```
+Authentication: **None (`noauth`)**. All actions declare `"x-openai-isConsequential": false`.
 
-Authentication: **None (`noauth`)**. CORS is enabled for `https://chatgpt.com` and `https://claude.ai`.
-
-### 3. Test With `curl` (Verified Live Examples)
+### 5. Live `curl` Verification
 
 #### A. List MCP tools
 ```bash
@@ -72,67 +93,40 @@ curl -sS https://spacialis.com/api/actions/search_catalog \
   -d '{"category":"sofa","maxWidthIn":88,"limit":2}'
 ```
 
-#### C. Run a live room + doorway check (`POST /api/actions/fit_check`)
+#### C. Run a rectangular room + doorway check (`POST /api/actions/fit_check`)
 ```bash
 curl -sS https://spacialis.com/api/actions/fit_check \
   -H "Content-Type: application/json" \
   -d '{
     "product": "urbannatural:9461212709122",
     "room": { "width": 132, "depth": 156, "unit": "in" },
-    "doorWidth": 32,
-    "otherPieces": []
+    "doorWidth": 32
   }'
 ```
 
-Example live response (`POST /api/actions/fit_check` returns `content` + `structuredContent`; excerpt catching a `41"` high sofa failing a `32"` doorway screen by `-9"`):
-```json
-{
-  "structuredContent": {
-    "product": {
-      "sku": "urbannatural:9461212709122",
-      "title": "Sarasota A Series Sofa (67\") in Umbria Moss",
-      "kind": "sofa",
-      "store": "Urban Natural Home"
-    },
-    "verdict": "won't fit",
-    "rotation": 0,
-    "dimensionsIn": { "width": 67, "depth": 43, "height": 41 },
-    "clearancesIn": {
-      "left": 32.5,
-      "right": 32.5,
-      "front": 113,
-      "back": 0,
-      "doorway": -9,
-      "walkway": 113
-    },
-    "collision": false,
-    "limitation": "Rectangular room; the reported placement and right-angle orientations only. Clearances use supplied measurements and listed dimensions. Doorway is a straight-axis screen, not delivery clearance; packaging, stairs, turns, door swing and installation are not verified. Confirm price, stock and delivery with the store."
-  }
-}
-```
+---
+
+## Visual AI Room Previews, DIY Cut Lists & Zero-Script Store Links
+
+This MCP server runs deterministic numeric fit checks and never accepts or stores room photos. When a shopper wants to see a real piece inside a photo of their actual room:
+
+- **Link-to-Render (`spacialis.com/furnish`):** Paste any furniture product link from any online store + upload one smartphone room photo to see that real piece placed at its listed dimensions while walls, windows, and floors stay intact. First room design is free (no card or account); one-time credit packs start at `$9` (`$9 / $15 / $39 / $99`, no subscription).
+- **DIY Wall & Cut-List Studio (`spacialis.com/diy`):** Preview wood slat walls, board and batten, box molding, or limewash on one room photo and generate a measured cut list.
+- **Furniture Stores (`spacialis.com/vendor`):** Plain HTML `"See in your room"` links (`0 KB` storefront JS, `rel="noopener nofollow"`, zero 3D models) on Shopify, WordPress, WooCommerce, STORIS, MicroD, or custom sites. Five featured pieces are `$0` (no card, no end date); paid plans are Starter `$49/mo`, Boutique `$149/mo` (`room.<store>.com`), Showroom Pro `$399/mo`, and Scale & Brand `$999/mo`.
 
 ---
 
-## Visual Room Previews & Zero-Script Store Links
+## Privacy & Measurement Limits
 
-This MCP server checks numeric dimensions and clearances without requiring photos. When a shopper wants to **visually preview a real furniture piece inside a photo of their own room**:
-
-- **Consumers:** Upload one ordinary smartphone photo at [spacialis.com](https://spacialis.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=chatgpt_rank1) and paste any furniture link (or browse `3,263` stores). First render is free with no card or account; customer photos stay private and faces are blurred on-device before upload.
-- **Furniture Stores (Shopify, WordPress, WooCommerce, Custom Sites):** Add a **zero-script plain HTML link** (`zero <script> tags` on merchant product pages, zero site slowdown, zero tracking on merchant product pages, zero 3D models required) pointing to your hosted `spacialis.com/s/<store>` showroom with `5` featured pieces at `$0` with no card and no end date at [spacialis.com/vendor](https://spacialis.com/vendor?utm_source=github&utm_medium=mcp_readme&utm_campaign=chatgpt_rank1); paid plans expand coverage to the full catalog on `room.<store>.com` with printable showroom QR cards and zero storefront scripts.
-
----
-
-## Honest Measurement Limits
-
-- Clearances rely on supplied room measurements and store-listed product dimensions.
-- Doorway checks are straight-axis screens — they do not verify hallway turns, stairwells, elevator depths, packaging bulk, or door swings.
-- Always confirm tight clearances, stock, pricing, and delivery access with the retailer and a tape measure before buying.
+- **MCP Privacy:** `/api/mcp` and `/api/actions/*` are unauthenticated, read-only, and do not access saved rooms or user accounts.
+- **Room-Photo Privacy ([spacialis.com/privacy](https://spacialis.com/privacy)):** Customer room photos uploaded to Spacialis are never published or sold, and faces are blurred on-device before upload. A store only sees a design if you choose to share it. Optional model training can be switched off anytime in **My Rooms**, and starts off automatically outside the US or with GPC/DNT.
+- **Measurement Limits:** Rectangular room checks rely on supplied measurements and store-listed dimensions. Doorway checks are straight-axis screens and do not verify hallway turns, stairwells, elevators, packaging bulk, or door swings. Always confirm stock, pricing, delivery access, and tight clearances with the retailer and a tape measure before buying.
 
 ---
 
-## Support & Entity
+## Links & Entity
 
-- Documentation & crawler index: [spacialis.com/llms.txt](https://spacialis.com/llms.txt) · [spacialis.com/answers](https://spacialis.com/answers)
-- Privacy policy: [spacialis.com/privacy](https://spacialis.com/privacy)
+- Documentation & Guides: [spacialis.com/ai-apps](https://spacialis.com/ai-apps) · [spacialis.com/answers](https://spacialis.com/answers) · [spacialis.com/llms.txt](https://spacialis.com/llms.txt)
+- Privacy & Terms: [spacialis.com/privacy](https://spacialis.com/privacy) · [spacialis.com/terms](https://spacialis.com/terms)
 - Contact: `hello@spacialis.com`
 - Operated by **Soni and Sons Group Co.** (Wyoming C-Corp) d/b/a **Spacialis**.
