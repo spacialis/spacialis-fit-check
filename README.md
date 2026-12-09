@@ -56,27 +56,14 @@ Authentication: **None**. (For placement coordinates, use `https://spacialis.com
 }
 ```
 
-### 3. Stdio-Only MCP Clients (Thin Local Bridge)
-For clients that require local stdio transport, use the lightweight zero-dependency proxy package (`@spacialis/mcp-server` once published, or run `bin/spacialis-mcp.mjs` locally):
-```json
-{
-  "mcpServers": {
-    "spacialis-fit-check": {
-      "command": "npx",
-      "args": ["-y", "@spacialis/mcp-server"]
-    }
-  }
-}
-```
-
-### 4. ChatGPT Custom GPT Actions (OpenAPI `3.0.3`)
+### 3. ChatGPT Custom GPT Actions (OpenAPI `3.0.3`)
 In ChatGPT (`Explore GPTs -> Create -> Actions -> Import from URL`), import:
 ```text
 https://spacialis.com/api/openapi.json
 ```
 Authentication: **None (`noauth`)**. All actions declare `"x-openai-isConsequential": false`.
 
-### 5. Live `curl` Verification
+### 4. Live `curl` Verification
 
 #### A. List MCP tools
 ```bash
